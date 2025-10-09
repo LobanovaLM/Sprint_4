@@ -1,27 +1,26 @@
 import pytest
 from main import BooksCollector
+from collect import books
 
 class TestBooksCollector:
 
+    
+     
     @pytest.mark.parametrize(
-        'books',
+        'books_test',
         [
             ['Шерлок Холмс'],
             ['Шерлок Холмс', 'Кладбище домашних животных', 'Вокруг света за 80 дней']
         ]
     )
-    def test_add_new_book_success(self, books_collect, books):
-        for book in books:
+    def test_add_new_book_success(self, books_collect, books_test):
+        for book in books_test:
             books_collect.add_new_book(book)
 
         assert book in books_collect.books_genre
 
     def test_set_book_genre_success(self, books_collect):
-        books = {
-            'Шерлок Холмс': 'Детективы',
-            'Кладбище домашних животных': 'Ужасы',
-            'Вокруг света за 80 дней': 'Фантастика'
-        }
+        
         for book, genre in books.items():
             books_collect.add_new_book(book)
             books_collect.set_book_genre(book, genre)
@@ -45,13 +44,7 @@ class TestBooksCollector:
         ('Комедии', 0, [])
     ])
     def test_get_books_with_specific_genre_parametrized_success(self, books_collect, genre_choice, expected_count, expected_books):
-        books = {
-            'Убийство в Восточном экспрессе': 'Детективы',
-            'Кладбище домашних животных': 'Ужасы',
-            'Вокруг света за 80 дней': 'Фантастика',
-            'Оно': 'Ужасы'
-        }
-    
+        
         for book, genre in books.items():
             books_collect.add_new_book(book)
             books_collect.set_book_genre(book, genre)
@@ -90,8 +83,8 @@ class TestBooksCollector:
         assert len(books_collect.get_list_of_favorites_books()) == 1
 
     def test_delete_book_from_favorites_success(self, books_collect):
-        books = ['Граф Монте-Кристо', 'Вокруг света за 80 дней', 'Оно']
-        for book in books:
+        
+        for book in books.keys():
             books_collect.add_new_book(book)
             books_collect.add_book_in_favorites(book)
 
